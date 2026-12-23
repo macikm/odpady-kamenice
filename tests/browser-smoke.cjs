@@ -13,6 +13,16 @@ fs.mkdirSync('test-results',{recursive:true});
  assert.equal(await page.locator('.month').count(),12);
  assert.equal(await page.locator('.day').count(),365);
  assert.equal(await page.locator('#group').inputValue(),'streda');
+ assert.deepEqual(await page.locator('#group option').allTextContents(),[
+  'Skuheř, Těptín, oblast Kaštanová, Korálová',
+  'Kamenice, Nová Hospoda, Olešovice, Struhařov, Štiřín, Všedobrovice',
+  'Ládví, Ládeves',
+  'Sídliště Kamenice, sídliště Olešovice'
+ ]);
+ assert.deepEqual(await page.locator('.header-actions').locator('a,.unofficial').allTextContents(),['GitHub','🍕 Koupit mi pizzu','Neoficiální přehled']);
+ assert.equal(await page.locator('footer a[href*="github.com"]').count(),0);
+ assert.equal(await page.locator('footer a[href*="buymeacoffee.com"]').count(),0);
+
  assert.equal(await page.locator('.has-event').count(),16);
  await page.screenshot({path:'test-results/desktop.png',fullPage:true});
  await page.locator('[data-date="2027-01-06"]').click();

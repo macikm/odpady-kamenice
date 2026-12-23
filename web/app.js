@@ -28,7 +28,7 @@ async function loadYear(year,prefs=getPrefs()){
     data=next;ui.year.value=String(year);
     activeGroup=data.groups.some(g=>g.id===prefs.group)?prefs.group:(data.groups.find(g=>g.id==='streda')||data.groups[0]).id;
     selected=Array.isArray(prefs.selected)?data.types.filter(t=>prefs.selected.includes(t.id)).map(t=>t.id):data.types.filter(t=>DEFAULT_TYPES.includes(t.id)).map(t=>t.id);
-    ui.group.replaceChildren(...data.groups.map(g=>option(g.id,g.label+' - '+g.areas)));
+    ui.group.replaceChildren(...data.groups.map(g=>option(g.id,g.areas)));
     ui.group.value=activeGroup;ui.group.disabled=false;ui.all.disabled=false;ui.none.disabled=false;
     ui['year-heading'].textContent=data.year;ui.source.href=data.source;ui.source.textContent=data.sourceTitle;
     renderTypes();render();save();
