@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interaktivní přehled termínů svozu odpadu v Kamenici podle osady a typu odpadu. Export do PDF a ICS.">
+  <meta name="theme-color" content="#21462c">
+  <title>Svoz odpadu | Kamenice</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell header">
+      <a class="brand" href="./" aria-label="Svoz odpadu Kamenice">
+        <span class="brand-icon" aria-hidden="true">K</span>
+        <span><span class="eyebrow">KAMENICE</span><strong>Svoz odpadu</strong></span>
+      </a>
+      <span class="unofficial">Neoficiální přehled</span>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <div>
+        <h1>Kalendář svozu <span id="year-heading" class="year-badge"></span></h1>
+        <p>Vyberte svou osadu a druhy odpadu. Kalendář se přizpůsobí vašemu výběru.</p>
+      </div>
+      <div class="year-box"><label for="year">Rok</label><select id="year" disabled></select></div>
+    </section>
+    <section class="filters" aria-label="Nastavení kalendáře">
+      <div class="group-field">
+        <label for="group">Skupina osad</label>
+        <select id="group" disabled></select>
+        <p id="group-info" class="helper"></p>
+      </div>
+      <fieldset>
+        <legend>Druhy odpadu</legend>
+        <div class="type-bar"><div id="types" class="type-list"></div></div>
+        <div class="quick-actions"><button type="button" class="link-button" id="all" disabled>Vybrat všechny</button><button type="button" class="link-button" id="none" disabled>Zrušit výběr</button></div>
+      </fieldset>
+    </section>
+    <section class="toolbar" aria-label="Export kalendáře">
+      <div><strong id="summary" aria-live="polite">Načítání kalendáře…</strong><p id="next" class="helper"></p></div>
+      <div class="export-buttons">
+        <button id="calendar-pdf" class="primary" disabled>Kalendář PDF <span class="small">A4</span></button>
+        <button id="card-pdf" class="secondary" disabled>Kartička PDF <span class="small">A6</span></button>
+        <button id="ics" class="secondary" disabled>Export ICS</button>
+      </div>
+    </section>
+    <p id="error" class="error" role="alert" hidden></p>
+    <section id="calendar" class="calendar" aria-label="Kalendář svozu"></section>
+    <div class="calendar-note"><span class="today-key"></span> Dnešní den <span class="note-separator"></span> Kliknutím na datum zobrazíte podrobnosti. Více svozů v jeden den je zobrazeno barevnými pruhy.</div>
+    <footer>
+      <div><strong>Zdroj dat</strong><p><a id="source" href="https://www.kamenice.cz/file/4879296" target="_blank" rel="noopener noreferrer">Oficiální rozpis obce Kamenice</a> · Neoficiální projekt, případné změny ověřte u obce.</p></div>
+      <div class="footer-links"><a href="https://github.com/macikm/odpady-kamenice" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://buymeacoffee.com/martinmacko" target="_blank" rel="noopener noreferrer">🍕 Koupit mi pizzu</a></div>
+    </footer>
+  </main>
+  <dialog id="detail">
+    <div class="dialog-head"><h2 id="detail-title"></h2><button class="close" id="close" aria-label="Zavřít">×</button></div>
+    <div id="detail-content"></div>
+  </dialog>
+  <noscript><p class="shell">Pro interaktivní kalendář je potřeba povolit JavaScript.</p></noscript>
+</body>
+</html>

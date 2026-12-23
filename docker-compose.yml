@@ -1,0 +1,27 @@
+services:
+  web:
+    build: .
+    image: odpady-kamenice-web:${APP_IMAGE_TAG:-local}
+    container_name: odpady-kamenice
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${PORT:-8098}:8080"
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777,size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - -q
+        - -O
+        - /dev/null
+        - http://127.0.0.1:8080/healthz
+      interval: 15s
+      timeout: 5s
+      retries: 4
+      start_period: 5s

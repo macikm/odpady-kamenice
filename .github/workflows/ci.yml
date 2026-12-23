@@ -1,0 +1,35 @@
+name: Calendar and container checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+      - run: bash -n update.sh
+      - run: docker compose up -d --build --wait --wait-timeout 90
+      - name: Check HTTP and unpublished paths
+        run: |
+          curl -fsS http://127.0.0.1:8098/healthz
+          for p in /.git/config /update.sh /Dockerfile /.env; do
+            code="$(curl -sS -o /dev/null -w '%{http_code}' "http://127.0.0.1:8098$p")"
+            [ "$code" = 404 ] || [ "$code" = 403 ]
+          done
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: TEST_URL=http://127.0.0.1:8098 node tests/browser-smoke.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-exports
+          path: test-results/
+          if-no-files-found: ignore
+      - if: always()
+        run: docker compose logs
