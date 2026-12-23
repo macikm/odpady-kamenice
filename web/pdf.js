@@ -45,9 +45,8 @@ function coloredDay(x,a,b,w,h,types,d){
     x.save();x.beginPath();x.roundRect(a,b,w,h,3);x.clip();
     for(let i=0;i<types.length;i++)box(x,a,b+i*h/types.length,w,h/types.length+.3,types[i].color);
     x.restore();
-    box(x,a+w/2-7.5,b+h/2-5.8,15,12,'#ffffffbd',3);
   }
-  txt(x,String(Number(d.slice(-2))),a+w/2,b+h/2+3.1,8.3,types.length>0,G,'center');
+  txt(x,String(Number(d.slice(-2))),a+w/2,b+h/2+3.1,8.3,types.length>0,types.length?'#0a1e10':G,'center');
 }
 export function renderCalendar(s){
   const p=page(A4);let y=header(p,s,A4);const {x,w,h}=p,m=17;
