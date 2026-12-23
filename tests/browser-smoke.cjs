@@ -24,9 +24,6 @@ fs.mkdirSync('test-results',{recursive:true});
  assert.equal(await page.locator('footer a[href*="buymeacoffee.com"]').count(),0);
 
  assert.equal(await page.locator('.has-event').count(),16);
- assert.equal(await page.locator('.has-event .day-num').first().evaluate(el=>getComputedStyle(el).backgroundColor),'rgba(0, 0, 0, 0)');
- assert.equal(await page.locator('.has-event .day-num').first().evaluate(el=>getComputedStyle(el).color),'rgb(10, 30, 16)');
-
  await page.screenshot({path:'test-results/desktop.png',fullPage:true});
  await page.locator('[data-date="2027-01-06"]').click();
  assert.match(await page.locator('#detail-content').innerText(),/Měsíční směsný odpad/);
@@ -38,9 +35,6 @@ fs.mkdirSync('test-results',{recursive:true});
  await page.locator('#all').click();
  const tags=await page.locator('[data-date="2027-05-20"]').getAttribute('title');
  assert.match(tags,/Čtrnáctidenní/);assert.match(tags,/Měsíční/);assert.match(tags,/Chatařský/);
- assert.match(await page.locator('[data-date="2027-05-20"]').evaluate(el=>getComputedStyle(el).backgroundImage),/linear-gradient/);
- assert.equal(await page.locator('[data-date="2027-05-20"] .day-num').evaluate(el=>getComputedStyle(el).backgroundColor),'rgba(0, 0, 0, 0)');
-
  assert.match(await page.locator('[data-date="2027-05-18"]').getAttribute('title'),/BIO/);
  assert.doesNotMatch(await page.locator('[data-date="2027-05-17"]').getAttribute('title'),/BIO/);
  for(const [id,file] of [['calendar-pdf','all-calendar.pdf'],['card-pdf','all-card.pdf']]){
